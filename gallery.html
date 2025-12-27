@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TECH HUB | Gallery</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ================= GLOBAL ================= */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+      body {
+        background: #000;
+        color: #fff;
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .center {
+        text-align: center;
+      }
+
+      /* ================= NAVBAR ================= */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px 80px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+      }
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+      }
+      .logo span {
+        color: #ffae00;
+      }
+      nav a {
+        margin-left: 25px;
+        color: #aaa;
+        font-size: 0.95rem;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+      nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 0;
+        height: 2px;
+        background: #ffae00;
+        transition: width 0.3s ease;
+      }
+      nav a:hover,
+      nav a.active {
+        color: #ffae00;
+      }
+      nav a:hover::after,
+      nav a.active::after {
+        width: 100%;
+      }
+
+      /* ================= GALLERY HEADER ================= */
+      .gallery-header {
+        padding: 150px 80px 50px;
+        text-align: center;
+      }
+      .gallery-header h1 {
+        font-size: 3rem;
+        color: #ffae00;
+        margin-bottom: 10px;
+      }
+      .gallery-header p {
+        color: #bbb;
+        font-size: 1.1rem;
+      }
+
+      /* ================= FILTER BUTTONS ================= */
+      .filter-btns {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+      .filter-btn {
+        background: #111;
+        border: 1px solid #ffae00;
+        color: #ffae00;
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+      .filter-btn:hover,
+      .filter-btn.active {
+        background: #ffae00;
+        color: #000;
+      }
+
+      /* ================= GALLERY GRID ================= */
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 0 80px 80px;
+      }
+      .gallery-card {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        border-radius: 15px;
+      }
+      .gallery-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s, filter 0.5s;
+      }
+      .gallery-card:hover img {
+        transform: scale(1.1);
+        filter: brightness(0.7);
+      }
+      .gallery-card .overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #ffae00;
+        font-size: 1.2rem;
+        opacity: 0;
+        transition: opacity 0.3s;
+        text-align: center;
+        padding: 10px;
+      }
+      .gallery-card:hover .overlay {
+        opacity: 1;
+      }
+
+      /* ================= LIGHTBOX ================= */
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.95);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 2000;
+      }
+      .lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 15px;
+      }
+
+      /* ================= FADE-IN ================= */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(40px);
+        animation: fadeIn 1s forwards;
+        animation-delay: 0.2s;
+      }
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ================= FOOTER ================= */
+      .footer {
+        padding: 30px;
+        text-align: center;
+        color: #777;
+        background: #111;
+      }
+
+      /* ================= RESPONSIVE ================= */
+      @media screen and (max-width: 1024px) {
+        .gallery-header {
+          padding-top: 120px;
+        }
+        .gallery-grid {
+          padding: 0 20px 60px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="logo">TECH<span>HUB</span></div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html" class="active">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <!-- GALLERY HEADER -->
+    <section class="gallery-header fade-in">
+      <h1>My Work</h1>
+      <p>
+        Check out a wide variety of projects I’ve completed. Click to zoom in
+        and explore!
+      </p>
+    </section>
+
+    <!-- FILTER BUTTONS -->
+    <div class="filter-btns fade-in">
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="websites">Websites</button>
+      <button class="filter-btn" data-category="apps">Web Apps</button>
+      <button class="filter-btn" data-category="landing">Landing Pages</button>
+      <button class="filter-btn" data-category="ecommerce">E-commerce</button>
+    </div>
+
+    <!-- GALLERY GRID -->
+    <div class="gallery-grid fade-in">
+      <!-- Example Cards -->
+      <div class="gallery-card" data-category="websites">
+        <img
+          src="/logo.jfif"
+          alt="Project 1"
+        />
+        <div class="overlay">Portfolio Website</div>
+      </div>
+      <div class="gallery-card" data-category="apps">
+        <img
+          src="/Screenshot (10).png"
+          alt="Project 2"
+        />
+        <div class="overlay">Web App Dashboard</div>
+      </div>
+      <div class="gallery-card" data-category="landing">
+        <img
+          src="/Screenshot (3).png"
+          alt="Project 3"
+        />
+        <div class="overlay">Landing Page Design</div>
+      </div>
+      <div class="gallery-card" data-category="ecommerce">
+        <img
+          src="https://images.unsplash.com/photo-1581090700930-3f8c5f2341e7"
+          alt="Project 4"
+        />
+        <div class="overlay">E-commerce Site</div>
+      </div>
+      <!-- add more images similarly -->
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+      <img src="" alt="Lightbox Image" />
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer fade-in">
+      <p>© 2025 TECH HUB. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+      // ================= FILTER =================
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      const galleryCards = document.querySelectorAll(".gallery-card");
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const category = btn.dataset.category;
+          galleryCards.forEach((card) => {
+            if (category === "all" || card.dataset.category === category) {
+              card.style.display = "block";
+            } else {
+              card.style.display = "none";
+            }
+          });
+        });
+      });
+
+      // ================= LIGHTBOX =================
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = lightbox.querySelector("img");
+
+      galleryCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          lightbox.style.display = "flex";
+          lightboxImg.src = card.querySelector("img").src;
+        });
+      });
+
+      lightbox.addEventListener("click", () => {
+        lightbox.style.display = "none";
+      });
+
+      // ================= SCROLL ANIMATION =================
+      window.addEventListener("scroll", () => {
+        const elements = document.querySelectorAll(".fade-in");
+        const windowBottom = window.innerHeight;
+        elements.forEach((el) => {
+          const elementTop = el.getBoundingClientRect().top;
+          if (elementTop < windowBottom - 50) {
+            el.style.animationPlayState = "running";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

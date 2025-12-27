@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>TECH HUB | About</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ================= GLOBAL ================= */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Roboto", sans-serif;
+      }
+      body {
+        background: #000;
+        color: #fff;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: color 0.3s ease;
+      }
+      .center {
+        text-align: center;
+      }
+
+      /* ================= NAVBAR ================= */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 20px 80px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+      }
+      .logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+      }
+      .logo span {
+        color: #ffae00;
+      }
+      nav a {
+        margin-left: 25px;
+        color: #aaa;
+        font-size: 0.95rem;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+      nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 0;
+        height: 2px;
+        background: #ffae00;
+        transition: width 0.3s ease;
+      }
+      nav a:hover,
+      nav a.active {
+        color: #ffae00;
+      }
+      nav a:hover::after,
+      nav a.active::after {
+        width: 100%;
+      }
+
+      /* ================= HERO / SLIDER ================= */
+      .slider {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .slides {
+        display: flex;
+        width: 300%;
+        height: 100%;
+        transition: transform 1s ease-in-out;
+      }
+      .slide {
+        width: 100%;
+        flex-shrink: 0;
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+      } /* faded overlay */
+      .slide-content {
+        position: absolute;
+        color: #ffae00;
+        text-align: center;
+        max-width: 800px;
+        padding: 20px;
+        animation: slideFadeIn 1.5s ease forwards;
+      }
+      .slide-content h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+      .slide-content p {
+        font-size: 1.1rem;
+        color: #fff;
+        opacity: 0;
+        animation: textFadeIn 2s ease forwards 0.5s;
+        line-height: 1.5;
+      }
+
+      @keyframes slideFadeIn {
+        from {
+          transform: translateY(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      @keyframes textFadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ================= SECTION TITLES ================= */
+      .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+        color: #fff;
+      }
+
+      /* ================= ABOUT ME / STORY ================= */
+      .about-me {
+        padding: 100px 80px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+      .about-me img {
+        width: 100%;
+        border-radius: 20px;
+        transition: transform 0.3s;
+      }
+      .about-me img:hover {
+        transform: scale(1.05);
+      }
+      .about-text h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+      .about-text p {
+        color: #bbb;
+        margin-bottom: 15px;
+      }
+
+      /* ================= SKILLS / EXPERTISE ================= */
+      .skills {
+        padding: 100px 80px;
+      }
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 30px;
+      }
+      .skill-card {
+        background: #111;
+        padding: 40px 20px;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s;
+      }
+      .skill-card:hover {
+        transform: translateY(-5px);
+      }
+      .skill-card h3 {
+        font-size: 2rem;
+        color: #ffae00;
+      }
+      .skill-card p {
+        color: #bbb;
+        margin-top: 10px;
+      }
+
+      /* ================= TIMELINE / EXPERIENCE ================= */
+      .timeline {
+        padding: 100px 80px;
+        position: relative;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        background: #ffae00;
+      }
+      .timeline-event {
+        position: relative;
+        width: 50%;
+        padding: 20px 40px;
+        box-sizing: border-box;
+      }
+      .timeline-event.left {
+        left: 0;
+        text-align: right;
+      }
+      .timeline-event.right {
+        left: 50%;
+      }
+      .timeline-event::before {
+        content: "";
+        position: absolute;
+        top: 20px;
+        width: 20px;
+        height: 20px;
+        background: #ffae00;
+        border-radius: 50%;
+        z-index: 10;
+      }
+      .timeline-event.left::before {
+        right: -10px;
+      }
+      .timeline-event.right::before {
+        left: -10px;
+      }
+      .timeline-event h4 {
+        font-size: 1.5rem;
+        margin-bottom: 5px;
+      }
+      .timeline-event p {
+        color: #bbb;
+      }
+
+      /* ================= FUN FACTS / ACHIEVEMENTS ================= */
+      .fun-facts {
+        padding: 100px 80px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 30px;
+      }
+      .fact-card {
+        background: #111;
+        padding: 40px 20px;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s;
+      }
+      .fact-card:hover {
+        transform: translateY(-5px);
+      }
+      .fact-card h3 {
+        font-size: 2.5rem;
+        color: #ffae00;
+      }
+      .fact-card p {
+        color: #bbb;
+        margin-top: 10px;
+      }
+
+      /* ================= CALL TO ACTION ================= */
+      .cta {
+        padding: 100px 80px;
+        text-align: center;
+        background: #111;
+      }
+      .cta h2 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+      .cta p {
+        margin-bottom: 30px;
+        color: #bbb;
+      }
+
+      /* ================= FOOTER ================= */
+      .footer {
+        padding: 30px;
+        text-align: center;
+        color: #777;
+        background: #111;
+      }
+
+      /* ================= FADE-IN ================= */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(40px);
+        animation: fadeIn 1s forwards;
+        animation-delay: 0.2s;
+      }
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ================= RESPONSIVE ================= */
+      @media screen and (max-width: 1024px) {
+        .about-me {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+        .timeline-event {
+          width: 100%;
+          text-align: left;
+          padding: 20px 20px;
+        }
+        .timeline::before {
+          left: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="logo">TECH<span>HUB</span></div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <!-- SLIDER HERO -->
+    <section class="slider" style="height: 60vh">
+      <!-- reduced height -->
+      <div class="slides">
+        <div
+          class="slide"
+          style="
+            background-image: url('/techhub_cover.jpg');
+            height: 60vh;
+          "
+        >
+          <div class="slide-content">
+            <h1>Welcome to My World</h1>
+            <p>
+              I create stunning websites, web apps, and digital experiences.
+              Creativity + technology = amazing results!
+            </p>
+          </div>
+        </div>
+        <div
+          class="slide"
+          style="
+            background-image: url('https://images.unsplash.com/photo-1509228627153-44e0bb726d68');
+            height: 60vh;
+          "
+        >
+          <div class="slide-content">
+            <h1>Creativity Meets Technology</h1>
+            <p>
+              Every project is crafted with responsive design, modern UI, and
+              attention to detail. Interactive and smooth experience guaranteed.
+            </p>
+          </div>
+        </div>
+        <div
+          class="slide"
+          style="
+            background-image: url('https://images.unsplash.com/photo-1498050108023-c5249f4df085');
+            height: 60vh;
+          "
+        >
+          <div class="slide-content">
+            <h1>Building Solutions That Matter</h1>
+            <p>
+              I focus on solving real problems with code. Web dev, UI/UX,
+              interactive experiences — I make it happen!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <style>
+      .slide {
+        width: 100%;
+        flex-shrink: 0;
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+      } /* darker faded overlay */
+      .slide-content {
+        position: absolute;
+        color: #ffae00;
+        text-align: center;
+        max-width: 700px;
+        padding: 20px;
+        animation: slideFadeIn 1s ease forwards;
+      }
+      .slide-content h1 {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+      }
+      .slide-content p {
+        font-size: 1rem;
+        color: #fff;
+        opacity: 0;
+        animation: textFadeIn 1.5s ease forwards 0.5s;
+        line-height: 1.5;
+      }
+    </style>
+
+    <!-- ABOUT ME / STORY -->
+    <section class="about-me fade-in">
+      <img
+        src="/techhub_cover.jpg"
+        alt="About Me"
+      />
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>
+          Hello! I’m TECH HUB, a passionate web developer and designer. I create
+          stunning websites, web apps, and digital experiences that delight
+          users.
+        </p>
+        <p>
+          With years of experience, I focus on responsive design, clean code,
+          and interactive interfaces. My work is all about merging creativity
+          with technology.
+        </p>
+        <p>
+          I love solving problems, learning new technologies, and delivering
+          solutions that make an impact.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS / EXPERTISE -->
+    <section class="skills fade-in">
+      <h2 class="section-title">Skills & Expertise</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>HTML & CSS</h3>
+          <p>Building responsive and beautiful websites from scratch.</p>
+        </div>
+        <div class="skill-card">
+          <h3>JavaScript</h3>
+          <p>Interactive features, dynamic content, and animations.</p>
+        </div>
+        <div class="skill-card">
+          <h3>React & Frontend</h3>
+          <p>Modern UI frameworks for seamless user experience.</p>
+        </div>
+        <div class="skill-card">
+          <h3>UI/UX Design</h3>
+          <p>Designing interfaces that are both beautiful and functional.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE / EXPERIENCE -->
+    <section class="timeline fade-in">
+      <h2 class="section-title">Experience Timeline</h2>
+      <div class="timeline-event left">
+        <h4>2020 - 2022</h4>
+        <p>
+          Worked as Frontend Developer at Company A, building responsive
+          websites and web apps.
+        </p>
+      </div>
+      <div class="timeline-event right">
+        <h4>2022 - 2024</h4>
+        <p>
+          Senior Web Developer at Company B, leading projects and mentoring
+          juniors.
+        </p>
+      </div>
+      <div class="timeline-event left">
+        <h4>2024 - Present</h4>
+        <p>
+          Freelance Developer & Designer, delivering custom solutions worldwide.
+        </p>
+      </div>
+    </section>
+
+    <!-- FUN FACTS / ACHIEVEMENTS -->
+    <section class="fun-facts fade-in">
+      <h2 class="section-title">Fun Facts & Achievements</h2>
+      <div class="fact-card">
+        <h3>50+</h3>
+        <p>Projects Completed</p>
+      </div>
+      <div class="fact-card">
+        <h3>30+</h3>
+        <p>Happy Clients</p>
+      </div>
+      <div class="fact-card">
+        <h3>20+</h3>
+        <p>Technologies Used</p>
+      </div>
+      <div class="fact-card">
+        <h3>10+</h3>
+        <p>Years of Experience</p>
+      </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="cta fade-in">
+      <h2>Want to Work Together?</h2>
+      <p>Let's create your next amazing project or website that stands out.</p>
+      <a href="contact.html" class="btn primary">Contact Me</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer fade-in">
+      <p>© 2025 TECH HUB. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+      // SLIDER FUNCTION
+      let currentIndex = 0;
+      const slides = document.querySelector(".slides");
+      const totalSlides = document.querySelectorAll(".slide").length;
+
+      function showNextSlide() {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+      }
+
+      setInterval(showNextSlide, 5000);
+
+      // SCROLL ANIMATION
+      window.addEventListener("scroll", () => {
+        const elements = document.querySelectorAll(".fade-in");
+        const windowBottom = window.innerHeight;
+        elements.forEach((el) => {
+          const elementTop = el.getBoundingClientRect().top;
+          if (elementTop < windowBottom - 50) {
+            el.style.animationPlayState = "running";
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
